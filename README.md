@@ -43,18 +43,17 @@ npm run dev            # open http://localhost:5173
 Upgraded Mongoose to version 9 to address `npm audit` warnings.
 
 ## Screenshots
-![Home](C:\Users\Asus\Downloads\home.png)
-![Edit](C:\Users\Asus\Downloads\edit.png)
+<img width="1916" height="957" alt="home" src="https://github.com/user-attachments/assets/8cf9d6a0-5a63-4d13-b86b-66f9f3c4008a" />
+<img width="1910" height="961" alt="edit" src="https://github.com/user-attachments/assets/cdc054de-55fc-4142-8d3a-8ab4c314ca52" />
 
 ## AI development experience
 I used Code0 (CodeZero) in VS Code with GitHub Copilot as the provider.
 
 | Task | How Code0 helped | What I verified | Outcome |
 |---|---|---|---|
-| Understanding the app | Traced data from the form to MongoDB | [FILL] | [FILL] |
-| Sorting by deadline | Changed App.jsx to show nearest deadlines first | [FILL] | [FILL] |
+| Understanding the app | Traced data from the form to MongoDB | Compared the explanation with App.jsx, api.js and app.js | It matched the code |
+| Sorting by deadline | Changed App.jsx to show nearest deadlines first | Added entries with and without deadlines | Nearest appeared first, undated last |
 | Validation tests | Added tests for invalid status and link | Ran `npm test` | All 5 tests passed |
-
 Base code was drafted with help from Claude.
 
 ## Known limitations

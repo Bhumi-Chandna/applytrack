@@ -5,10 +5,11 @@ Students applying to many companies lose track of statuses and deadlines. ApplyT
 ## Features
 - Add, view, edit and delete applications
 - Filter by status with live counts, and search by company or role
+- Applications with the nearest deadline appear first; those without one appear last
 - Validation on the client and server, with readable error messages
 
 ## Tech stack
-MongoDB, Express 5, React 19 (Vite), Node.js, Mongoose
+MongoDB Atlas, Express 5, React 19 (Vite), Node.js, Mongoose
 
 ## Architecture
 React UI -> `/api` (Vite proxy) -> Express routes -> Mongoose model -> MongoDB
@@ -21,12 +22,12 @@ React UI -> `/api` (Vite proxy) -> Express routes -> Mongoose model -> MongoDB
 | DELETE | /api/applications/:id | Delete |
 
 ## Setup
-Needs Node.js 20.6+ and MongoDB (local or Atlas).
+Needs Node.js 20.19+ and MongoDB (local or Atlas).
 
 ```bash
 cd server
 npm install
-cp .env.example .env   # set MONGODB_URI
+cp .env.example .env   # Windows: copy .env.example .env, then set MONGODB_URI
 npm run dev
 ```
 In a second terminal:
@@ -37,22 +38,27 @@ npm run dev            # open http://localhost:5173
 ```
 
 ## Testing
-`cd server && npm test` checks invalid input, broken JSON and invalid ids.
-Manual checks: add, edit, delete, filter, search, refresh the page, stop the server.
+`cd server && npm test` runs 5 tests: missing fields, invalid status, invalid link, broken JSON and invalid id.
+
+Upgraded Mongoose to version 9 to address `npm audit` warnings.
 
 ## Screenshots
-TODO: add images to `screenshots/`
+![Home](C:\Users\Asus\Downloads\home.png)
+![Edit](C:\Users\Asus\Downloads\edit.png)
 
 ## AI development experience
-TODO: record 3–5 Code0 tasks.
+I used Code0 (CodeZero) in VS Code with GitHub Copilot as the provider.
 
 | Task | How Code0 helped | What I verified | Outcome |
 |---|---|---|---|
-| | | | |
+| Understanding the app | Traced data from the form to MongoDB | [FILL] | [FILL] |
+| Sorting by deadline | Changed App.jsx to show nearest deadlines first | [FILL] | [FILL] |
+| Validation tests | Added tests for invalid status and link | Ran `npm test` | All 5 tests passed |
 
 Base code was drafted with help from Claude.
 
 ## Known limitations
 - No login: all users share one list
-- No pagination; filtering happens in the browser
+- No pagination; filtering and sorting happen in the browser
 - Automated tests do not cover database operations or the UI
+- The server uses public DNS servers (8.8.8.8, 1.1.1.1) to resolve the Atlas address

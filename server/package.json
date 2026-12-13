@@ -5,5 +5,8 @@
     "dev": "node --watch --env-file=.env src/index.js",
     "test": "node --test"
   },
-  "dependencies": { "express": "^5.1.0", "mongoose": "^8.9.0" }
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^9.13.4"
+  }
 }

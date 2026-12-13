@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #eef2f6; color: #172033; }
+main { max-width: 960px; margin: auto; padding: 24px 16px; }
+h1, h2, h3, header p { margin: 0 0 8px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+button { font: inherit; padding: 8px 14px; border: 1px solid #234e9d; border-radius: 6px; background: #234e9d; color: #fff; cursor: pointer; }
+nav button, button.plain { background: #fff; color: #234e9d; }
+nav button[aria-pressed='true'] { background: #172033; color: #fff; }
+.columns { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; }
+form, li { background: #fff; padding: 16px; border-radius: 8px; }
+label { display: block; margin-bottom: 8px; }
+input, select, textarea { display: block; width: 100%; font: inherit; padding: 8px; border: 1px solid #b7c2d3; border-radius: 6px; }
+form button { margin-right: 8px; }
+ul { list-style: none; padding: 0; }
+li { margin-bottom: 12px; border-left: 6px solid #234e9d; overflow-wrap: anywhere; }
+li.Assessment { border-color: #b7791f; }
+li.Interview { border-color: #6b46c1; }
+li.Offer { border-color: #25855a; }
+li.Rejected { border-color: #a0aec0; }
+li div { display: flex; gap: 8px; margin-top: 8px; }
+.error { background: #fde8e8; color: #9b1c1c; padding: 12px; border-radius: 6px; }
+@media (max-width: 700px) { .columns { grid-template-columns: 1fr; } }

@@ -43,11 +43,17 @@ export default function App() {
     }
   }
 
-  const visible = items.filter(
-    (i) =>
-      (filter === 'All' || i.status === filter) &&
-      `${i.company} ${i.role}`.toLowerCase().includes(search.trim().toLowerCase())
-  );
+  const visible = items
+    .filter(
+      (i) =>
+        (filter === 'All' || i.status === filter) &&
+        `${i.company} ${i.role}`.toLowerCase().includes(search.trim().toLowerCase())
+    )
+    .sort((a, b) => {
+      if (!a.deadline) return b.deadline ? 1 : 0;
+      if (!b.deadline) return -1;
+      return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+    });
   const count = (s) => (s === 'All' ? items.length : items.filter((i) => i.status === s).length);
 
   return (

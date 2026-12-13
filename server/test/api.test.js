@@ -19,6 +19,24 @@ test('rejects a missing company and role', async () => {
   assert.match((await res.json()).error, /Company is required/);
 });
 
+test('rejects an invalid status', async () => {
+  const res = await send('POST', '', JSON.stringify({
+    company: 'Example',
+    role: 'Engineer',
+    status: 'Invalid',
+  }));
+  assert.equal(res.status, 400);
+});
+
+test('rejects an invalid link', async () => {
+  const res = await send('POST', '', JSON.stringify({
+    company: 'Example',
+    role: 'Engineer',
+    link: 'not-a-url',
+  }));
+  assert.equal(res.status, 400);
+});
+
 test('rejects broken JSON', async () => {
   assert.equal((await send('POST', '', '{bad')).status, 400);
 });

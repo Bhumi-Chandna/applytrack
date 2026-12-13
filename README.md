@@ -54,6 +54,7 @@ I used Code0 (CodeZero) in VS Code with GitHub Copilot as the provider.
 | Understanding the app | Traced data from the form to MongoDB | Compared the explanation with App.jsx, api.js and app.js | It matched the code |
 | Sorting by deadline | Changed App.jsx to show nearest deadlines first | Added entries with and without deadlines | Nearest appeared first, undated last |
 | Validation tests | Added tests for invalid status and link | Ran `npm test` | All 5 tests passed |
+
 Base code was drafted
 
 ## Known limitations
